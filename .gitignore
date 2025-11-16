@@ -1,0 +1,26 @@
+node_modules/
+.expo/
+dist/
+npm-debug.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+web-build/
+
+# Native
+ios/
+android/
+
+# macOS
+.DS_Store
+._*
+
+# Temporary files created by Metro to check the health of the file watcher
+.metro-health-check*
+
+# Environment
+.env
+.env.local
