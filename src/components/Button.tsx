@@ -1,6 +1,5 @@
-import React from 'react';
-import { Text, StyleSheet, ViewStyle, TextStyle } from 'react-native';
-import { TouchableOpacity } from 'react-native-gesture-handler';
+import React, { ReactNode } from 'react';
+import { Text, StyleSheet, ViewStyle, TextStyle, ActivityIndicator, View, Pressable } from 'react-native';
 import { useTheme } from '../hooks/useTheme';
 
 /**
@@ -9,9 +8,11 @@ import { useTheme } from '../hooks/useTheme';
 interface ButtonProps {
   title: string;
   onPress: () => void;
-  variant?: 'primary' | 'secondary' | 'outline';
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
   size?: 'small' | 'medium' | 'large';
   disabled?: boolean;
+  loading?: boolean;
+  icon?: ReactNode;
   style?: ViewStyle;
 }
 
@@ -31,6 +32,8 @@ export const Button: React.FC<ButtonProps> = ({
   variant = 'primary',
   size = 'medium',
   disabled = false,
+  loading = false,
+  icon,
   style,
 }) => {
   const { theme } = useTheme();
@@ -40,11 +43,7 @@ export const Button: React.FC<ButtonProps> = ({
       borderRadius: theme.borderRadius.md,
       alignItems: 'center',
       justifyContent: 'center',
-      shadowColor: '#000',
-      shadowOffset: { width: 0, height: 1 },
-      shadowOpacity: 0.05,
-      shadowRadius: 2,
-      elevation: 1,
+      flexDirection: 'row',
     };
 
     // Size styles - more generous padding
@@ -66,20 +65,44 @@ export const Button: React.FC<ButtonProps> = ({
       },
     };
 
-    // Variant styles - shadcn inspired
+    // Variant styles
     const variantStyles: Record<string, ViewStyle> = {
       primary: {
         backgroundColor: theme.colors.primary,
+        borderWidth: 0,
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 1 },
+        shadowOpacity: 0.05,
+        shadowRadius: 2,
+        elevation: 1,
       },
       secondary: {
         backgroundColor: theme.colors.surface,
-        borderWidth: 1,
+        borderWidth: 0.75,
         borderColor: theme.colors.border,
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 1 },
+        shadowOpacity: 0.05,
+        shadowRadius: 2,
+        elevation: 1,
       },
       outline: {
         backgroundColor: 'transparent',
-        borderWidth: 1,
+        borderWidth: 0.75,
         borderColor: theme.colors.border,
+      },
+      ghost: {
+        backgroundColor: 'transparent',
+        borderWidth: 0,
+      },
+      danger: {
+        backgroundColor: theme.colors.error,
+        borderWidth: 0,
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 1 },
+        shadowOpacity: 0.05,
+        shadowRadius: 2,
+        elevation: 1,
       },
     };
 
@@ -87,7 +110,7 @@ export const Button: React.FC<ButtonProps> = ({
       ...baseStyle,
       ...sizeStyles[size],
       ...variantStyles[variant],
-      opacity: disabled ? 0.5 : 1,
+      opacity: disabled || loading ? 0.5 : 1,
     };
   };
 
@@ -107,15 +130,26 @@ export const Button: React.FC<ButtonProps> = ({
       },
     };
 
+    // Determine text color based on background
+    // For primary buttons with white/light backgrounds, use black text
+    const isPrimaryWithLightBg = variant === 'primary' && 
+      (theme.colors.primary === '#FFFFFF' || theme.colors.primary.startsWith('#F'));
+    
     const variantStyles: Record<string, TextStyle> = {
       primary: {
-        color: theme.colors.background, // Inverted for contrast
+        color: isPrimaryWithLightBg ? '#000000' : '#FFFFFF',
       },
       secondary: {
         color: theme.colors.text,
       },
       outline: {
         color: theme.colors.text,
+      },
+      ghost: {
+        color: theme.colors.text,
+      },
+      danger: {
+        color: '#FFFFFF',
       },
     };
 
@@ -126,15 +160,39 @@ export const Button: React.FC<ButtonProps> = ({
     };
   };
 
+  const getSpinnerColor = (): string => {
+    // Match spinner color with text color
+    const isPrimaryWithLightBg = variant === 'primary' && 
+      (theme.colors.primary === '#FFFFFF' || theme.colors.primary.startsWith('#F'));
+    
+    if (variant === 'primary') {
+      return isPrimaryWithLightBg ? '#000000' : '#FFFFFF';
+    }
+    if (variant === 'danger') {
+      return '#FFFFFF';
+    }
+    return theme.colors.text;
+  };
+
   return (
-    <TouchableOpacity
+    <Pressable
       onPress={onPress}
-      disabled={disabled}
-      activeOpacity={0.7}
-      style={[getButtonStyle(), style]}
+      disabled={disabled || loading}
+      style={({ pressed }) => [
+        getButtonStyle(),
+        { opacity: pressed ? 0.7 : 1 },
+        style,
+      ]}
     >
-      <Text style={getTextStyle()}>{title}</Text>
-    </TouchableOpacity>
+      {loading ? (
+        <ActivityIndicator size="small" color={getSpinnerColor()} />
+      ) : (
+        <>
+          {icon && <View style={{ marginRight: 8 }}>{icon}</View>}
+          <Text style={getTextStyle()}>{title}</Text>
+        </>
+      )}
+    </Pressable>
   );
 };
 

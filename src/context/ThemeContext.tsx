@@ -1,14 +1,16 @@
 import React, { createContext, useState, useEffect, useMemo, ReactNode } from 'react';
-import { Theme, lightTheme, darkTheme } from '../types/theme';
+import { Theme, themes, ThemeName } from '../types/theme';
 import { getThemePreference, setThemePreference } from '../services/storage';
 
 /**
  * Theme Context Type Definition
- * Provides theme object, dark mode state, and toggle function
+ * Provides theme object, current theme name, and theme switching function
  */
 interface ThemeContextType {
   theme: Theme;
+  themeName: ThemeName;
   isDark: boolean;
+  setTheme: (name: ThemeName) => void;
   toggleTheme: () => void;
 }
 
@@ -28,43 +30,49 @@ interface ThemeProviderProps {
  * 
  * Features:
  * - Loads saved theme preference on mount
- * - Provides theme toggle functionality
+ * - Provides theme switching functionality
  * - Persists theme changes to AsyncStorage
  * - Memoizes theme object to prevent unnecessary re-renders
  */
 export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
-  const [isDark, setIsDark] = useState(false);
+  const [themeName, setThemeName] = useState<ThemeName>('light');
 
   // Load saved theme preference on mount
   useEffect(() => {
     const loadTheme = async () => {
       const savedTheme = await getThemePreference();
-      if (savedTheme) {
-        setIsDark(savedTheme === 'dark');
+      if (savedTheme && savedTheme in themes) {
+        setThemeName(savedTheme as ThemeName);
       }
     };
     loadTheme();
   }, []);
 
-  // Toggle theme and persist the change
+  // Set theme and persist the change
+  const setTheme = (name: ThemeName) => {
+    setThemeName(name);
+    setThemePreference(name);
+  };
+
+  // Toggle between light and dark (for backward compatibility)
   const toggleTheme = () => {
-    setIsDark((prev) => {
-      const newValue = !prev;
-      setThemePreference(newValue ? 'dark' : 'light');
-      return newValue;
-    });
+    const newTheme = themeName === 'dark' ? 'light' : 'dark';
+    setTheme(newTheme);
   };
 
   // Memoize theme object to prevent unnecessary re-renders
-  const theme = useMemo(() => (isDark ? darkTheme : lightTheme), [isDark]);
+  const theme = useMemo(() => themes[themeName], [themeName]);
+  const isDark = themeName === 'dark' || themeName === 'blackWhite' || themeName === 'halloween';
 
   const value = useMemo(
     () => ({
       theme,
+      themeName,
       isDark,
+      setTheme,
       toggleTheme,
     }),
-    [theme, isDark]
+    [theme, themeName, isDark]
   );
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;

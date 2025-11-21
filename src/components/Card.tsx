@@ -1,6 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, ViewStyle, Platform } from 'react-native';
-import { TouchableOpacity } from 'react-native-gesture-handler';
+import { View, Text, StyleSheet, ViewStyle, Platform, Pressable } from 'react-native';
 import { useTheme } from '../hooks/useTheme';
 
 /**
@@ -68,9 +67,9 @@ export const Card: React.FC<CardProps> = ({ children, title, style, onPress }) =
 
   if (onPress) {
     return (
-      <TouchableOpacity onPress={onPress} activeOpacity={0.8}>
+      <Pressable onPress={onPress} style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}>
         {content}
-      </TouchableOpacity>
+      </Pressable>
     );
   }
 

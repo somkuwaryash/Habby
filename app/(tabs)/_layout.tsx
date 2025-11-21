@@ -1,5 +1,7 @@
 import { Tabs } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
+import { Platform } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../../src/hooks/useTheme';
 
 /**
@@ -9,6 +11,7 @@ import { useTheme } from '../../src/hooks/useTheme';
  */
 export default function TabLayout() {
   const { theme } = useTheme();
+  const insets = useSafeAreaInsets();
 
   return (
     <Tabs
@@ -17,15 +20,15 @@ export default function TabLayout() {
         tabBarInactiveTintColor: theme.colors.textSecondary,
         tabBarStyle: {
           backgroundColor: theme.colors.surface,
-          borderTopWidth: 1,
-          borderTopColor: theme.colors.border,
-          height: 60,
-          paddingBottom: 8,
+          borderTopWidth: 0,
+          height: 60 + insets.bottom,
+          paddingBottom: insets.bottom,
           paddingTop: 8,
         },
         tabBarLabelStyle: {
           fontSize: 12,
           fontWeight: '500',
+          marginBottom: Platform.OS === 'ios' ? 0 : 8,
         },
         headerStyle: {
           backgroundColor: theme.colors.background,
@@ -43,11 +46,12 @@ export default function TabLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
+          title: 'Habits',
+          headerShown: false,
           tabBarIcon: ({ color, size, focused }) => (
             <Ionicons 
-              name={focused ? 'home' : 'home-outline'} 
-              size={22} 
+              name={focused ? 'checkmark-circle' : 'checkmark-circle-outline'} 
+              size={24} 
               color={color} 
             />
           ),
@@ -56,11 +60,12 @@ export default function TabLayout() {
       <Tabs.Screen
         name="profile"
         options={{
-          title: 'Profile',
+          title: 'Statistics',
+          headerShown: false,
           tabBarIcon: ({ color, size, focused }) => (
             <Ionicons 
-              name={focused ? 'person' : 'person-outline'} 
-              size={22} 
+              name={focused ? 'stats-chart' : 'stats-chart-outline'} 
+              size={24} 
               color={color} 
             />
           ),
@@ -70,10 +75,11 @@ export default function TabLayout() {
         name="settings"
         options={{
           title: 'Settings',
+          headerShown: false,
           tabBarIcon: ({ color, size, focused }) => (
             <Ionicons 
               name={focused ? 'settings' : 'settings-outline'} 
-              size={22} 
+              size={24} 
               color={color} 
             />
           ),

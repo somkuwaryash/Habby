@@ -1,202 +1,181 @@
-# React Native Expo Skeleton
+# Habby - Habit Tracker App
 
-A clean, minimal React Native Expo skeleton template with a clear interface and flexible structure.
+A warm and friendly habit tracking application built with React Native and Expo.
 
 ## Features
 
-- ✨ **Clean Architecture** - Organized folder structure (components/, screens/, hooks/, services/, utils/)
-- 🎨 **Theme System** - Light/dark mode with persistent preference
-- 🧩 **Reusable UI Components** - Button, Card, and Layout primitives
-- 🧭 **Navigation** - Pre-configured Expo Router with stack and tab navigation
-- 📱 **TypeScript** - Full type safety throughout
-- 🎯 **State Management** - Lightweight Context API pattern
-- 🚀 **Ready to Run** - Install and start developing immediately
+✨ **Habit Management**
+- Create, edit, and delete habits
+- Add custom colors and emoji icons
+- Optional descriptions for each habit
 
-## Project Structure
+📊 **Progress Tracking**
+- Mark habits complete each day
+- Track current and longest streaks
+- View 30-day completion rates
+- Visual completion history
 
-```
-/
-├── app/                      # Expo Router app directory
-│   ├── _layout.tsx          # Root layout with ThemeProvider
-│   ├── (tabs)/              # Tab navigator
-│   │   ├── _layout.tsx     # Tab configuration
-│   │   ├── index.tsx       # Home screen
-│   │   ├── profile.tsx     # Profile screen
-│   │   └── settings.tsx    # Settings screen
-│   └── details.tsx          # Example stack screen
-├── src/
-│   ├── components/          # Reusable UI components
-│   │   ├── Button.tsx
-│   │   ├── Card.tsx
-│   │   └── Layout.tsx
-│   ├── context/             # React Context providers
-│   │   └── ThemeContext.tsx
-│   ├── hooks/               # Custom React hooks
-│   │   └── useTheme.ts
-│   ├── services/            # External services
-│   │   └── storage.ts
-│   ├── types/               # TypeScript definitions
-│   │   ├── theme.ts
-│   │   └── navigation.ts
-│   └── utils/               # Utility functions
-│       └── colors.ts
-└── assets/                  # Images and static files
-```
+📈 **Statistics**
+- Overall performance metrics
+- Individual habit statistics
+- Motivational messages
+
+🎨 **Beautiful Design**
+- Warm color palette (coral, peach, gold)
+- Light and dark mode support
+- Smooth animations
+- Intuitive interface
+
+🚀 **Onboarding**
+- Welcome screens for new users
+- Skip option available
+- Can be reset in settings
 
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js (v18 or newer)
+- Node.js (v16 or higher)
 - npm or yarn
-- Expo CLI (optional, will be installed automatically)
+- Expo CLI
 
 ### Installation
 
-1. Install dependencies:
-
 ```bash
+# Install dependencies
 npm install
-```
 
-2. Start the development server:
-
-```bash
+# Start the development server
 npm start
 ```
 
-3. Run on your preferred platform:
+### Running the App
+
+- **iOS Simulator**: Press `i` in the terminal
+- **Android Emulator**: Press `a` in the terminal
+- **Physical Device**: Scan the QR code with Expo Go app
+
+## Project Structure
+
+```
+habby/
+├── app/                          # Expo Router screens
+│   ├── (tabs)/                   # Tab navigation
+│   │   ├── index.tsx            # Habits list (home)
+│   │   ├── profile.tsx          # Statistics
+│   │   └── settings.tsx         # Settings
+│   ├── onboarding/              # Onboarding flow
+│   │   ├── welcome.tsx
+│   │   ├── track.tsx
+│   │   └── progress.tsx
+│   ├── habit-form.tsx           # Add/edit habit modal
+│   ├── habit-details.tsx        # Habit details screen
+│   └── _layout.tsx              # Root layout
+├── src/
+│   ├── components/              # Reusable UI components
+│   │   ├── Button.tsx
+│   │   ├── Card.tsx
+│   │   ├── Checkbox.tsx
+│   │   ├── HabitCard.tsx
+│   │   ├── Modal.tsx
+│   │   └── StatCard.tsx
+│   ├── context/                 # React Context
+│   │   └── ThemeContext.tsx
+│   ├── hooks/                   # Custom hooks
+│   │   └── useTheme.ts
+│   ├── services/                # Services
+│   │   └── storage.ts           # AsyncStorage wrapper
+│   ├── types/                   # TypeScript types
+│   │   ├── habit.ts
+│   │   ├── statistics.ts
+│   │   └── theme.ts
+│   └── utils/                   # Utility functions
+│       ├── colors.ts
+│       └── statistics.ts
+└── assets/                      # Images and fonts
+
+```
+
+## Tech Stack
+
+- **Framework**: React Native with Expo
+- **Navigation**: Expo Router
+- **Language**: TypeScript
+- **Storage**: AsyncStorage
+- **Animations**: React Native Reanimated
+- **Icons**: Expo Vector Icons (Ionicons)
+
+## Color Palette
+
+### Light Mode
+- Primary: `#FF6B35` (Coral Orange)
+- Secondary: `#FFB84D` (Golden Yellow)
+- Accent: `#FF9F80` (Soft Peach)
+- Background: `#FFF8F3` (Warm White)
+
+### Dark Mode
+- Primary: `#FF8C61` (Softer Coral)
+- Secondary: `#FFB84D` (Golden Yellow)
+- Accent: `#FF9F80` (Soft Peach)
+- Background: `#1A1410` (Warm Dark Brown)
+
+## Key Features Implementation
+
+### Habit Tracking
+- Daily completion toggle with animated checkbox
+- Automatic streak calculation
+- Completion history stored locally
+
+### Statistics Calculation
+- Current streak: Consecutive days from today backwards
+- Longest streak: Best streak ever achieved
+- 30-day completion rate: Percentage of days completed
+- Visual calendar grid showing last 30 days
+
+### Data Persistence
+- All data stored locally using AsyncStorage
+- Automatic save on every action
+- No internet connection required
+
+### Theme System
+- Light and dark mode support
+- Warm color palette in both themes
+- Preference saved and persisted
+- Instant theme switching
+
+## Scripts
 
 ```bash
-npm run ios      # iOS simulator
-npm run android  # Android emulator
-npm run web      # Web browser
+# Start development server
+npm start
+
+# Run on iOS
+npm run ios
+
+# Run on Android
+npm run android
+
+# Run on web
+npm run web
+
+# Clean project
+npm run clean
 ```
 
-Or scan the QR code with Expo Go app on your physical device.
+## Future Enhancements
 
-**Note:** Placeholder app icons and splash screens are included. To regenerate them:
-```bash
-npm run generate-assets
-```
-
-To customize icons, replace the PNG files in the `assets/` directory with your own designs.
-
-## UI Components
-
-### Button
-
-```tsx
-import { Button } from '../src/components/Button';
-
-<Button
-  title="Click Me"
-  onPress={() => console.log('Pressed')}
-  variant="primary"  // 'primary' | 'secondary' | 'outline'
-  size="medium"      // 'small' | 'medium' | 'large'
-/>
-```
-
-### Card
-
-```tsx
-import { Card } from '../src/components/Card';
-
-<Card title="Card Title">
-  <Text>Card content goes here</Text>
-</Card>
-```
-
-### Layout
-
-```tsx
-import { Layout } from '../src/components/Layout';
-
-<Layout>
-  <Text>Your screen content</Text>
-</Layout>
-```
-
-## Theme System
-
-The template includes a complete theme system with light and dark modes:
-
-```tsx
-import { useTheme } from '../src/hooks/useTheme';
-
-function MyComponent() {
-  const { theme, isDark, toggleTheme } = useTheme();
-  
-  return (
-    <View style={{ backgroundColor: theme.colors.background }}>
-      <Text style={{ color: theme.colors.text }}>
-        Current mode: {isDark ? 'Dark' : 'Light'}
-      </Text>
-      <Button title="Toggle Theme" onPress={toggleTheme} />
-    </View>
-  );
-}
-```
-
-Theme preferences are automatically persisted using AsyncStorage.
-
-## Navigation
-
-The template uses Expo Router for file-based navigation:
-
-```tsx
-import { useRouter } from 'expo-router';
-
-function MyScreen() {
-  const router = useRouter();
-  
-  return (
-    <Button
-      title="Go to Details"
-      onPress={() => router.push('/details')}
-    />
-  );
-}
-```
-
-## Extending the Template
-
-### Adding a New Screen
-
-1. Create a new file in the `app/` directory:
-   - For tab screens: `app/(tabs)/newscreen.tsx`
-   - For stack screens: `app/newscreen.tsx`
-
-2. Update the tab layout if adding a tab: `app/(tabs)/_layout.tsx`
-
-### Adding a New Component
-
-1. Create your component in `src/components/`
-2. Export it from `src/components/index.ts`
-3. Use it throughout your app
-
-### Extending the Theme
-
-Edit `src/types/theme.ts` to add new colors, spacing, or typography values:
-
-```typescript
-export const lightTheme: Theme = {
-  colors: {
-    // Add your custom colors
-    customColor: '#FF6B6B',
-  },
-  // ...
-};
-```
-
-## Best Practices
-
-- Use the `Layout` component for all screens to ensure consistent spacing and safe areas
-- Access theme values through the `useTheme` hook instead of hardcoding colors
-- Keep components small and focused (under 200 lines)
-- Use TypeScript types for all props and function parameters
-- Extract complex logic into custom hooks
+- Custom habit frequencies (weekly, specific days)
+- Reminders and notifications
+- Data export/import
+- Cloud sync
+- Habit categories
+- Achievement badges
+- Widgets
 
 ## License
 
 MIT
+
+## Author
+
+Built with ❤️ using Expo and React Native

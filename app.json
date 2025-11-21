@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "react-native-expo-skeleton",
-    "slug": "react-native-expo-skeleton",
+    "name": "Habby",
+    "slug": "habby",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -9,25 +9,30 @@
     "splash": {
       "image": "./assets/splash.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#FFF8F3"
     },
     "assetBundlePatterns": [
       "**/*"
     ],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.anonymous.reactnativeexposkeleton"
+      "bundleIdentifier": "com.habby.app"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#FF6B35"
       },
-      "package": "com.anonymous.reactnativeexposkeleton"
+      "package": "com.habby.app"
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
-    "scheme": "myapp"
+    "scheme": "habby",
+    "extra": {
+      "eas": {
+        "projectId": "85bd2cae-0191-43a6-9a0a-ced08dc51601"
+      }
+    }
   }
 }
